@@ -1,0 +1,23 @@
+{
+  "name": "ivpser-skills",
+  "owner": {
+    "name": "iVPSer",
+    "url": "https://cp.ivpser.com"
+  },
+  "metadata": {
+    "description": "Skills for iVPSer API token based server inspection and server management.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ivpser-api",
+      "description": "Agent-facing iVPSer API operations split into read-only and read-write skills.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ivpser-readonly",
+        "./skills/ivpser-manage"
+      ]
+    }
+  ]
+}

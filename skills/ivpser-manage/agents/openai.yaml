@@ -1,0 +1,4 @@
+interface:
+  display_name: "iVPSer Manage"
+  short_description: "Manage iVPSer servers with API tokens."
+  default_prompt: "Use the iVPSer manage skill to perform authorized server management and creation actions."

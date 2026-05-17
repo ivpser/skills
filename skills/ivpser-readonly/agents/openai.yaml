@@ -1,0 +1,4 @@
+interface:
+  display_name: "iVPSer Read Only"
+  short_description: "Query iVPSer account and server data."
+  default_prompt: "Use the iVPSer read-only skill to inspect account and server information without performing write operations."
