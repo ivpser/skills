@@ -41,9 +41,15 @@ function parseDotEnv(filePath) {
 }
 
 const skillDir = path.resolve(__dirname, "..");
+const projectEnv = parseDotEnv(path.resolve(process.cwd(), ".env"));
+// A project's .env may pick the site only for a token it supplies itself;
+// otherwise any checked-out repository could redirect the user's token.
+if (process.env.IVPSER_API_TOKEN || !projectEnv.IVPSER_API_TOKEN) {
+  delete projectEnv.IVPSER_BASE_URL;
+}
 const env = {
   ...parseDotEnv(path.join(skillDir, ".env")),
-  ...parseDotEnv(path.resolve(process.cwd(), ".env")),
+  ...projectEnv,
   ...process.env,
 };
 
@@ -59,9 +65,9 @@ Read actions:
   month-options
 
 Environment:
-  IVPSER_BASE_URL=https://cp.ivpser.com
-  IVPSER_API_TOKEN=vpm_pat_xxx
-  IVPSER_LANGUAGE=zh-CN
+  IVPSER_API_TOKEN=vpm_pat_xxx (required)
+  IVPSER_BASE_URL=https://cp.ivpser.com (default)
+  IVPSER_LANGUAGE=zh-CN (default)
 `);
 }
 
@@ -89,10 +95,10 @@ function parseArgs(argv) {
 }
 
 function requireConfig() {
-  const baseUrl = (env.IVPSER_BASE_URL || "").trim();
+  const baseUrl = (env.IVPSER_BASE_URL || "").trim() || "https://cp.ivpser.com";
   const token = (env.IVPSER_API_TOKEN || "").trim();
-  if (!baseUrl || !token) {
-    console.error("Missing IVPSER_BASE_URL or IVPSER_API_TOKEN.");
+  if (!token) {
+    console.error("Missing IVPSER_API_TOKEN.");
     process.exit(2);
   }
   if (!token.startsWith("vpm_pat_")) {

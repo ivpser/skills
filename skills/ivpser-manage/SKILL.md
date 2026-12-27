@@ -11,9 +11,9 @@ Use this skill for authorized iVPSer server management with a `read_write` API t
 
 1. Use `Authorization: Bearer <token>` through `scripts/ivpser-api.js`.
 2. Do not print, paste, or store the plaintext `vpm_pat_` token in chat, logs, command history, or generated files.
-3. Prefer environment variables or a local ignored `.env` file for `IVPSER_BASE_URL` and `IVPSER_API_TOKEN`.
+3. Prefer environment variables or a local ignored `.env` file for `IVPSER_API_TOKEN`, the only required setting.
 4. Stop if the API returns `UNAUTHORIZED`, `API_TOKEN_READ_ONLY`, or a payment/real-name error. Do not retry with cookies or account passwords.
-5. Treat create, renewal, rebuild, restore, destroy, and balance payment flows as state-changing operations.
+5. Treat create, renewal, rebuild, restore, destroy, and turning on auto-renew as state-changing operations. Do not call the API's payment endpoints directly: a `read_write` token can pay orders from the account balance.
 
 ## First Use
 

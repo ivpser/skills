@@ -1,14 +1,15 @@
 # Setup
 
-Set these variables in the shell running the agent, or in a local `.env` file that is not committed:
+Set your API token in the shell running the agent, or in a local `.env` file that is not committed:
 
 ```bash
-export IVPSER_BASE_URL=https://cp.ivpser.com
 export IVPSER_API_TOKEN=vpm_pat_xxx
-export IVPSER_LANGUAGE=zh-CN
 ```
 
-`IVPSER_BASE_URL` may be the site root or the `/api` root. The script normalizes paths to the site API.
+Optional settings:
+
+- `IVPSER_BASE_URL`: the site to call, by default `https://cp.ivpser.com`. It may be the site root or the `/api` root. In the `.env` file of the current folder it counts only when that file also supplies the token in use.
+- `IVPSER_LANGUAGE`: `zh-CN` (default) or `en-US`.
 
 The token must be created from the website profile page under `API Token`. For this skill, create it with `read_write` permission. A `read_only` token should fail write operations with `API_TOKEN_READ_ONLY`.
 

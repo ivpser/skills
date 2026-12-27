@@ -20,7 +20,7 @@ For `create-server`, `--brand` is the brand `id`, `--dc` a location `id`, `--pla
 
 The script exits with a non-zero code when the API refuses a request, and prints the API's `error` code to stderr. `server` returns an empty `data` object when the server does not exist or belongs to another account.
 
-`payment_required: true` is not a failure: an unpaid order was created. Report it and do not run the command again, because every run can create another order. This skill cannot pay; the user pays in the iVPSer console.
+`payment_required: true` is not a failure: an unpaid order was created. Report it and do not run the command again, because every run can create another order. No command of this skill pays an order; the user pays in the iVPSer console.
 
 ## Update Metadata
 
@@ -28,6 +28,8 @@ The script exits with a non-zero code when the API refuses a request, and prints
 node scripts/ivpser-api.js update-server 203.0.113.10 --custom_label=prod-api
 node scripts/ivpser-api.js update-server 203.0.113.10 --auto_renew=false
 ```
+
+With auto-renew on, iVPSer renews the server for one month from the account balance when it is about to expire, without asking again. New servers start with auto-renew on. Confirm with the user before turning it on.
 
 ## Control One Server
 
@@ -40,8 +42,9 @@ node scripts/ivpser-api.js control renewal vps-123 --months=1
 Other `method` values and the options they need:
 
 - Read: `listprice`, `listos`, `listupgradeplan`, `listlocations`, `calcbalance`. They still need a `read_write` token.
-- `boot`, `resetpassword`, `destroy`
-- `rebuild --system=<value from listos>`
+- `boot`, `resetpassword`
+- `destroy`: deletes the server and its data; the unused prepaid amount, if any, is refunded to the account balance. Run `calcbalance` first and show the user the result. If the API asks for confirmation, repeat with `--confirm_current_period_forfeit=true` or `--frequency_fee_cents=<fee_cents from the answer>` only after the user agrees.
+- `rebuild --system=<value from listos>`: erases the server at once while free reinstalls remain (5 per month); after that it creates an order or is refused.
 - `upgrade --planid=<value from listupgradeplan>`
 - `changelocation --location_id=<value from listlocations>`, `clone`, `changenewone --system=<value from listos>`
 - `deletedrestore --restore_image_id=<id>`: list restorable servers and their image IDs with `servers --tab=deleted_restore`.
