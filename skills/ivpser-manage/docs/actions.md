@@ -16,11 +16,22 @@ node scripts/ivpser-api.js month-options
 
 For `create-server`, `--brand` is the brand `id`, `--dc` a location `id`, `--plan` a `plan_id` offered there, and `--os-json` an entry of that brand's `os` list.
 
+Also check `allow_os` of the offer for that location and plan. Only `[0]` or `["0"]` means no restriction; otherwise the OS `id` must be in the list. Do not order a system the offer does not allow: `create-server` does not check this and still creates an order.
+
 ## Results
 
 The script exits with a non-zero code when the API refuses a request, and prints the API's `error` code to stderr. `server` returns an empty `data` object when the server does not exist or belongs to another account.
 
-`payment_required: true` is not a failure: an unpaid order was created. Report it and do not run the command again, because every run can create another order. No command of this skill pays an order; the user pays in the iVPSer console.
+### Orders
+
+These answers mean that an unpaid order exists, not that a server is ready or renewed:
+
+- `create-server`: `success: true` with `data.order.status: "pending"`, even if the message says the purchase succeeded.
+- `control renewal`, `batch-control renewal`, and other paid methods: `success: false` with `data.payment_required: true`. The script exits with 0.
+
+Give the user the order number (`data.order.tn`) and the amount (`data.order.amount`), and say that the order must be paid in the iVPSer console. No command of this skill pays an order.
+
+Never repeat these commands automatically: every run creates another order. If a command fails without an API `error` code, for example after a timeout, the order may exist already. Ask the user to check the orders in the console before running it again.
 
 ## Update Metadata
 
@@ -71,4 +82,4 @@ node scripts/ivpser-api.js create-server \
   --os-json='{"id":"linode/debian12","desc":"Debian 12","type":"debian"}'
 ```
 
-`--amount` (1 to 5) defaults to 1. Create requests may require real-name authentication and payment completion. Report the returned order/payment payload without assuming provisioning has completed.
+`--amount` (1 to 5) defaults to 1. Create requests may require real-name authentication. Report the result as described under [Orders](#orders).
