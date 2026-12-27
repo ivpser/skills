@@ -26,7 +26,7 @@ function parseDotEnv(filePath) {
   for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
-    const match = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+    const match = trimmed.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
     if (!match) continue;
     let value = match[2].trim();
     if (
@@ -139,7 +139,10 @@ async function request(method, apiPath, { query, jsonBody, formBody } = {}) {
     // Keep plain text responses as-is.
   }
 
-  if (!response.ok) {
+  // The API reports most refusals as HTTP 200 with success=false. An unpaid order
+  // also comes back that way, but it was created: failing would invite a repeat.
+  const refused = payload?.success === false && !payload.data?.payment_required;
+  if (!response.ok || refused) {
     console.error(JSON.stringify(payload, null, 2));
     process.exit(1);
   }
@@ -166,7 +169,7 @@ async function main() {
   if (action === "help") return usage();
   if (action === "me") return request("GET", "/api/userdata");
   if (action === "tokens") return request("GET", "/api/tokens");
-  if (action === "catalog") return request("GET", "/api/deploy/catalog_v2");
+  if (action === "catalog") return request("GET", "/api/deploy/catalog_v3");
   if (action === "month-options") return request("GET", "/api/deploy/month_options");
   if (action === "servers") {
     return request("GET", "/api/vps/", {
