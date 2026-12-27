@@ -11,12 +11,14 @@ Use this skill to query iVPSer safely with a `read_only` API token. Do not perfo
 
 1. Use `Authorization: Bearer <token>` through `scripts/ivpser-api.js`.
 2. Do not print, paste, or store the plaintext `vpm_pat_` token in chat, logs, command history, or generated files.
-3. Prefer environment variables or a local ignored `.env` file for `IVPSER_BASE_URL` and `IVPSER_API_TOKEN`.
+3. Prefer environment variables or a local ignored `.env` file for `IVPSER_API_TOKEN`, the only required setting.
 4. Stop if the API returns `API_TOKEN_READ_ONLY` or `UNAUTHORIZED`; do not retry with session cookies or account passwords.
 
 ## First Use
 
 Read `docs/setup.md` before making the first API call. Read `docs/actions.md` when selecting an action.
+
+Answer in the user's language. When the user writes English, run the commands with `IVPSER_LANGUAGE=en-US`; some texts in the results stay Chinese, so translate them.
 
 ## Actions
 
