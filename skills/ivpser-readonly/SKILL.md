@@ -18,6 +18,8 @@ Use this skill to query iVPSer safely with a `read_only` API token. Do not perfo
 
 Read `docs/setup.md` before making the first API call. Read `docs/actions.md` when selecting an action.
 
+Answer in the user's language. When the user writes English, run the commands with `IVPSER_LANGUAGE=en-US`; some texts in the results stay Chinese, so translate them.
+
 ## Actions
 
 | Action | Usage | Purpose |

@@ -19,6 +19,8 @@ Use this skill for authorized iVPSer server management with a `read_write` API t
 
 Read `docs/setup.md` before making the first API call. Read `docs/actions.md` before selecting an operation.
 
+Answer in the user's language. When the user writes English, run the commands with `IVPSER_LANGUAGE=en-US`; some texts in the results stay Chinese, so translate them.
+
 ## Actions
 
 | Action | Usage | Purpose |
